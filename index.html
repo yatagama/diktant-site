@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Диктант по английскому — Профессии и работа (Spotlight 10, Module 3b)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <div>
+        <h1>Диктант по английскому</h1>
+        <p class="sub">Профессии и работа — Spotlight 10, Module 3b («Schooldays &amp; Work», стр. 48–49)</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" id="tab-btn-dict"  data-tab="dict"  role="tab">Диктант</button>
+      <button class="tab" id="tab-btn-list"  data-tab="list"  role="tab">Список слов</button>
+      <button class="tab" id="tab-btn-stats" data-tab="stats" role="tab">Статистика</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======================= ДИКТАНТ ======================= -->
+  <section id="tab-dict" class="tabpanel">
+
+    <!-- Настройка сессии -->
+    <div class="card" id="dict-setup">
+      <h2>Настройка диктанта</h2>
+      <p class="muted">Вам показывается (или произносится) русский текст — вы печатаете его английский вариант, как в учебнике. Проверка строгая: в точности, как написано на стр. 48–49.</p>
+
+      <div class="chips" id="group-chips"></div>
+
+      <div class="options">
+        <label class="switch">
+          <input type="checkbox" id="opt-audio">
+          <span class="slider"></span>
+          <span class="lbl">Аудио-режим: голос диктует по-русски, текст скрыт до ответа</span>
+        </label>
+        <div id="audio-warn" class="warn hidden">В вашем браузере не найден русский голос. Аудио-режим будет недоступен, текст будет показываться на экране.</div>
+      </div>
+
+      <div class="setup-actions">
+        <span class="muted" id="sel-count"></span>
+        <button class="btn btn-primary btn-lg" id="btn-start">Начать диктант</button>
+      </div>
+    </div>
+
+    <!-- Сессия -->
+    <div class="card hidden" id="dict-run">
+      <div class="run-top">
+        <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+        <span class="muted" id="run-counter"></span>
+        <button class="btn btn-ghost btn-sm" id="btn-abort">Прервать</button>
+      </div>
+
+      <div class="dict-card">
+        <div class="prompt-label">Диктует:</div>
+        <div class="prompt" id="prompt-text"></div>
+        <div class="prompt audio-hidden" id="prompt-audio">
+          <span>Голос диктует по-русски…</span>
+          <button class="btn btn-ghost" id="btn-replay-ru" title="Произнести ещё раз">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            Повторить
+          </button>
+        </div>
+        <div class="prompt-actions">
+          <button class="btn btn-ghost" id="btn-speak-ru" title="Произнести русский текст">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            Послушать по-русски
+          </button>
+          <button class="btn btn-ghost" id="btn-hint">Подсказка: первые буквы</button>
+        </div>
+        <div class="hint-box hidden" id="hint-box"></div>
+
+        <div class="answer-zone">
+          <input type="text" id="answer-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Введите перевод на английский…" lang="en">
+          <button class="btn btn-primary" id="btn-check">Проверить</button>
+        </div>
+
+        <div class="verdict hidden" id="verdict">
+          <div class="verdict-line" id="verdict-line"></div>
+          <div class="correct-answer hidden" id="correct-answer">
+            <div class="ca-en" id="ca-en"></div>
+            <div class="ca-ru muted" id="ca-ru"></div>
+            <button class="btn btn-ghost btn-sm" id="btn-speak-en">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Послушать по-английски
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Итоги -->
+    <div class="card hidden" id="dict-summary">
+      <h2>Диктант закончен</h2>
+      <div class="summary-grid">
+        <div class="score-box">
+          <div class="score-num" id="score-num"></div>
+          <div class="muted">верных ответов</div>
+        </div>
+        <div class="mistakes-box">
+          <h3>Ошибки</h3>
+          <ul id="mistake-list" class="mistake-list"></ul>
+          <p class="muted" id="no-mistakes">Ошибок нет — отлично!</p>
+        </div>
+      </div>
+      <div class="summary-actions">
+        <button class="btn btn-primary" id="btn-repeat-mistakes">Повторить ошибки сессии</button>
+        <button class="btn" id="btn-problems">Тренировать проблемные слова</button>
+        <button class="btn btn-ghost" id="btn-new-session">Новая сессия</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= СПИСОК СЛОВ ======================= -->
+  <section id="tab-list" class="tabpanel hidden">
+    <div class="card">
+      <div class="list-toolbar">
+        <input type="search" id="list-search" placeholder="Поиск по английскому или русскому…">
+      </div>
+      <div id="list-content"></div>
+    </div>
+  </section>
+
+  <!-- ======================= СТАТИСТИКА ======================= -->
+  <section id="tab-stats" class="tabpanel hidden">
+    <div class="card">
+      <h2>Ваш прогресс</h2>
+      <div class="stats-top">
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-mastered">0</div>
+          <div class="muted">освоено</div>
+        </div>
+        <div class="stat-tile warn-tile">
+          <div class="stat-num" id="stat-problems">0</div>
+          <div class="muted">проблемных</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="muted">всего слов</div>
+        </div>
+      </div>
+      <div class="progress big"><div class="progress-bar" id="stats-bar"></div></div>
+      <div class="stats-actions">
+        <button class="btn btn-primary" id="btn-train-problems">Тренировать проблемные слова</button>
+        <button class="btn btn-danger-ghost" id="btn-reset-stats">Сбросить статистику</button>
+      </div>
+      <table class="stats-table" id="stats-table">
+        <thead><tr><th>Английский</th><th>Русский</th><th>Верно</th><th>Ошибки</th><th>Статус</th></tr></thead>
+        <tbody id="stats-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
